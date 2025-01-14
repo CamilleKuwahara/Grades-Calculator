@@ -1,0 +1,9 @@
+.DS_Store
+*.gcda
+*.gcno
+*.tmp.txt
+cs371p-grades.bbprojectd
+Doxyfile
+latex
+run_Grades
+test_Grades

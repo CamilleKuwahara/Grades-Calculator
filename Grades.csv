@@ -1,0 +1,86 @@
+Title,Description
+estimate and track time to completion,"add them to README.md
+/label build"
+invite the TAs to your private code repo,"give the TAs Developer access\
+change gpdowning to your GitLab-ID\
+https://gitlab.com/gpdowning/cs371p-grades/
+/label build"
+clone your private code repo,"change gpdowning to your GitLab-ID\
+https://gitlab.com/gpdowning/cs371p-grades/
+/label build"
+check configuration file for make,"Makefile
+/label build"
+check configuration file for checktestdata,"Grades.ctd.txt
+/label tests"
+run the given unit tests,"make test\
+test_Grades.cpp\
+confirm the expected success
+/label tests"
+between 10 and 20 unit tests,"make ctd-generate\
+make test\
+test_Grades.cpp\
+confirm the expected failure
+/label tests"
+check gcov results,"make test\
+test_Grades.cpp
+/label tests"
+check valgrind results,"make test\
+test_Grades.cpp
+/label tests"
+run the given acceptance tests,"make run\
+run_Grades.cpp: main(), grades_read(), grades_print()\
+Grades.in.txt, Grades.out.txt\
+confirm the expected success
+/label tests"
+between 200 and 300 acceptance tests,"make run\
+run_Grades.cpp: main(), grades_read(), grades_print()\
+Grades.in.txt, Grades.out.txt\
+confirm the expected failure
+/label tests"
+implement and debug the simplest possible solution,"Grades.hpp: grades_eval()\
+add assertions for pre/post conditions, invariants, etc.
+/label code"
+check cppcheck results,"make test\
+make run\
+Grades.hpp: grades_eval()
+/label code"
+check configuration file for GitLab,".gitignore
+/label build"
+check configuration file for GitLab CI,".gitlab-ci.yml
+/label build"
+add at least 5 more issues,"add issues for each bug or feature with a good description and a label to the GitLab issue tracker
+/label build"
+make at least 5 commits,"make push\
+add meaningful commit messages identifying the corresponding issue\
+https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically
+/label build"
+check pipeline results,"GitLab pipelines
+/label build"
+implement and debug any optimizations,"Grades.hpp: grades_eval()\
+add assertions for pre/post conditions, invariants, etc.
+/label code"
+pass HackerRank tests,"HackerRank\
+hr_Grades.cpp: main(), grades_read(), grades_eval(), grades_print()
+/label tests"
+run astyle,"make format\
+Grades.hpp: grades_eval()
+/label code"
+make a merge request,"change gpdowning to your GitLab-ID\
+https://gitlab.com/gpdowning/cs371p-Grades-tests/blob/master/gpdowning-Grades.in.txt
+https://gitlab.com/gpdowning/cs371p-Grades-tests/blob/master/gpdowning-Grades.out.txt
+/label tests"
+add inline comments,"Grades.hpp: grades_eval()\
+explain the why of a particular implementation
+/label documentation"
+run doxygen,"make html\
+html
+/label documentation"
+run git log,"make Grades.log.txt
+/label documentation"
+get GitLab pipeline URL,"add it to README.md
+/label build"
+get GitLab SHA,"git rev-parse HEAD\
+add it to README.md
+/label build"
+get GitLab URL,"submit it to the Canvas assignment
+/label build"
