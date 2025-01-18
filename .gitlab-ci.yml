@@ -5,7 +5,7 @@ before_script:
     - printenv | sort
 
 gcc:
-    image: gpdowning/gcc
+    image: gpdowning/gcc-intel
     script:
     - cat Makefile
     - make versions
