@@ -16,8 +16,7 @@ run the given unit tests,"make test\
 test_Grades.cpp\
 confirm the expected success
 /label tests"
-between 10 and 20 unit tests,"make ctd-generate\
-make test\
+between 10 and 20 unit tests,"make test\
 test_Grades.cpp\
 confirm the expected failure
 /label tests"
@@ -32,7 +31,8 @@ run_Grades.cpp: main(), grades_read(), grades_print()\
 Grades.in.txt, Grades.out.txt\
 confirm the expected success
 /label tests"
-between 200 and 300 acceptance tests,"make run\
+between 200 and 300 acceptance tests,"make ctd-generate\
+make run\
 run_Grades.cpp: main(), grades_read(), grades_print()\
 Grades.in.txt, Grades.out.txt\
 confirm the expected failure
