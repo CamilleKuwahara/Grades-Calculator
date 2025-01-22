@@ -21,10 +21,10 @@ else ifeq ($(shell uname -p), x86_64)
     BOOST         := /lusr/opt/boost-1.82/include/boost
     CHECKTESTDATA := checktestdata
     CPPCHECK      := cppcheck
-    CXX           := g++-11
+    CXX           := g++-14
     CXXFLAGS      := --coverage -g -std=c++20 -Wall -Wextra -Wpedantic
     DOXYGEN       := doxygen
-    GCOV          := gcov-11
+    GCOV          := gcov-14
     GTEST         := /usr/include/gtest
     LDFLAGS       := -L/usr/local/opt/boost-1.82/lib/ -lgtest -lgtest_main -pthread
     LIB           := /usr/lib/x86_64-linux-gnu
