@@ -12,9 +12,9 @@ ifeq ($(shell uname -s), Darwin)
     CXXFLAGS      := --coverage -g -std=c++20 -Wall -Wextra -Wpedantic
     DOXYGEN       := doxygen
     GCOV          := llvm-cov gcov
-    GTEST         := /usr/local/include/gtest
+    GTESTINC      := /usr/local/include/gtest
+    GTESTLIB      := /usr/local/lib
     LDFLAGS       := -lgtest -lgtest_main
-    LIB           := $(LIBRARY_PATH)
     VALGRIND      :=
 else ifeq ($(shell uname -p), x86_64)
     ASTYLE        := astyle
@@ -25,9 +25,9 @@ else ifeq ($(shell uname -p), x86_64)
     CXXFLAGS      := --coverage -g -std=c++20 -Wall -Wextra -Wpedantic
     DOXYGEN       := doxygen
     GCOV          := gcov-14
-    GTEST         := /usr/include/gtest
-    LDFLAGS       := -L/usr/local/opt/boost-1.82/lib/ -lgtest -lgtest_main -pthread
-    LIB           := /usr/lib/x86_64-linux-gnu
+    GTESTINC      := /lusr/opt/googletest-1.15.2/include/gtest
+    GTESTLIB      := /lusr/opt/googletest-1.15.2/lib
+    LDFLAGS       := -lgtest -lgtest_main -pthread
     VALGRIND      := valgrind
 else
     ASTYLE        := astyle
@@ -38,9 +38,9 @@ else
     CXXFLAGS      := --coverage -g -std=c++20 -Wall -Wextra -Wpedantic
     DOXYGEN       := doxygen
     GCOV          := gcov
-    GTEST         := /usr/include/gtest
+    GTESTINC      := /usr/include/gtest
+    GTESTLIB      := /usr/lib
     LDFLAGS       := -lgtest -lgtest_main -pthread
-    LIB           := /usr/lib
     VALGRIND      := valgrind
 endif
 
@@ -258,8 +258,8 @@ endif
 	grep "#define BOOST_LIB_VERSION " $(BOOST)/version.hpp
 
 	@echo
-	ls -al $(GTEST)/gtest.h
+	ls -dl $(GTESTINC)/gtest.h
+	@echo
+	ls -dl $(GTESTLIB)/libgtest*.a
 	@echo
 	pkg-config --modversion gtest
-	@echo
-	ls -al $(LIB)/libgtest*.a
