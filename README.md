@@ -1,19 +1,20 @@
 # CS371p: Object-Oriented Programming Grades Repo
 
-* Name: (your Full Name)
+* Name: Camille Kuwahara
 
-* EID: (your EID)
+* EID: cmk3624
 
-* GitLab ID: (your GitLab ID)
+* GitLab ID: camillekuwahara1
 
-* HackerRank ID: (your HackerRank ID)
+* HackerRank ID: @camillekuwahara
 
-* Git SHA: (most recent Git SHA, final change to your repo will change this, that's ok)
+
+* Git SHA: 19af7221b8918477e89981d16e093f2d5b868a3c
 
 * GitLab Pipelines: (link to your GitLab CI Pipeline)
 
-* Estimated completion time: (estimated time in hours, int or float)
+* Estimated completion time: 10 hours
 
-* Actual completion time: (actual time in hours, int or float)
+* Actual completion time: 
 
 * Comments: (any additional comments you have)

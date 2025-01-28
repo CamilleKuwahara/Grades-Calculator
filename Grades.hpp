@@ -21,8 +21,10 @@ using namespace std;
 // grades_eval
 // -----------
 
+//Experiment - Need to check
 string grades_eval (const vector<vector<int>>& v_v_scores) {
     assert(&v_v_scores);
-    return "B-";}
+
+}
 
 #endif // Grades_hpp
