@@ -31,7 +31,7 @@ static string grade_letters[11] = {"A", "A-", "B+", "B", "B-", "C+", "C",
 // --------
 // Helper Method
 // --------
-// Helper function to determine the lowest grade
+// Helper function to determine the index of lowest grade
 // Used AI tools to help with iteration through the grade list
 int calculate_lowest(int cur_total, const vector<int>& grade_list) {
        for (int i = 0; i < (int)grade_list.size(); i++) {
@@ -85,10 +85,10 @@ string grades_eval(const vector<vector<int>>& v_v_scores) {
         int cur_total = completion + make_ups;
 
         // Keep track of the lowest grade
-        int lowest = calculate_lowest(cur_total, grades[i]);
+        int lowest_index = calculate_lowest(cur_total, grades[i]);
         // Store the max grade
-        if (final_grade < lowest) {
-            final_grade = lowest;
+        if (final_grade < lowest_index) {
+            final_grade = lowest_index;
         }
     }
     // Check if it's greater than 0 and return letter grade
