@@ -1,4 +1,4 @@
 var files_dup =
 [
-    [ "Grades.hpp", "Grades_8hpp_source.html", null ]
+    [ "Grades.hpp", "Grades_8hpp.html", "Grades_8hpp" ]
 ];
