@@ -47,19 +47,27 @@ string grades_eval (const vector<vector<int>>& v_v_scores) {
         //completed grades, 2s and 3s
         int completion = 0;
 
-        for(int j = 0; j < v_v_scores[i].size(); j++){
+        for(int j = 0; j < (int)v_v_scores[i].size(); j++){
             if(v_v_scores[i][j] == 2 || v_v_scores[i][j] ==3){
               completion++;
             }
         }
 
+        //Need to determine the lowest grade in the category
+        while(completion < grades[i][lowest]){
+            lowest++;
+        }
+        grade_index = lowest;
         //track lowest grade
-        if(completion < lowest){
-            lowest = completion;
+        if(completion < grade_index){
+            grade_index = completion;
 
         }
     }
-    return grade_letters[lowest];
+    if(grade_index < 11){
+        return "F";
+    }
+    return grade_letters[grade_index];
 
 }
 

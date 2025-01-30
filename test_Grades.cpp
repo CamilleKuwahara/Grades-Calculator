@@ -23,4 +23,4 @@ using namespace std;
 TEST(grades_eval, test_0) {
     const vector<vector<int>> v_v_scores = {{0, 0, 0, 0, 0}};
     const string              letter     = grades_eval(v_v_scores);
-    ASSERT_EQ(letter, "B-");}
+    ASSERT_EQ(letter, "F");}
