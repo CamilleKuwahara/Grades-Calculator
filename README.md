@@ -9,12 +9,12 @@
 * HackerRank ID: @camillekuwahara
 
 
-* Git SHA: 19af7221b8918477e89981d16e093f2d5b868a3c
+* Git SHA: 1fadbb5647b98d56cc9a8a7a02b6d0d9c1d4eb55
 
 * GitLab Pipelines: (link to your GitLab CI Pipeline)
 
 * Estimated completion time: 10 hours
 
-* Actual completion time: 
+* Actual completion time: 15 hours
 
 * Comments: (any additional comments you have)
