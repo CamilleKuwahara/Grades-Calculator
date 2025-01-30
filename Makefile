@@ -48,7 +48,6 @@ endif
 
 # run/test files, compile with make all
 FILES :=               \
-    hr_Grades   \
     run_Grades  \
     test_Grades
 

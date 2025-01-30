@@ -17,9 +17,7 @@
 
 using namespace std;
 
-// -----------
-// grades_eval
-// -----------
+
 
 // Grade Categories
 const vector<vector<int>> grades = {
@@ -33,41 +31,67 @@ const vector<vector<int>> grades = {
 const vector<string> grade_letters = {"A+", "A", "A-", "B+", "B", "B-", "C+",
                                    "C", "C-", "D+", "D", "D-"};
 
+// -----------
+// calculate_lowest
+// -----------
+// Helper function to determine the lowest grade
+int calculate_lowest(int cur_total, const int grades[], int max_grade) {
+    int new_lowest = 0;
+    while (cur_total < grades[new_lowest] && new_lowest < max_grade) {
+        new_lowest++;
+    }
+    return new_lowest;
+}
 
+// -----------
+// grades_eval
+// -----------
 string grades_eval (const vector<vector<int>>& v_v_scores) {
     assert(&v_v_scores); //checks if it's not null
     assert(!v_v_scores.empty());
 
-    //track the lowest grade
+    string failed_grade = "F";
+    int letters = 11;
+    int final_grade = 0;
     int lowest = 0;
-    int grade_index = 0;
-
     int category_size = (int)v_v_scores.size();
+
     for(int i = 0; i < category_size; i++){
-        //completed grades, 2s and 3s
-        int completion = 0;
+        //Grades of 1,2, and 3 occurences
+        int completion_count[3] = {0,0,0};
+        int per_category_size = (int)v_v_scores[i].size();
 
-        for(int j = 0; j < (int)v_v_scores[i].size(); j++){
-            if(v_v_scores[i][j] == 2 || v_v_scores[i][j] ==3){
-              completion++;
+        for(int j = 0; j < per_category_size; j++){
+                if (v_v_scores[i][j] == 1){ // If score is 1
+                    completion_count[0]++;
+                } else if (v_v_scores[i][j] == 2){ // If score is 2
+                    completion_count[1]++;
+                } else if (v_v_scores[i][j] == 3){ // If score is 3
+                    completion_count[2]++;
+                }
             }
-        }
+            // 2 and 3 completion
+            int completion = completion_count[1] + completion_count[2];
+            // Two 3s will make up 1 -
+            int make_ups;
+            if (completion_count[0] < (completion_count[2] / 2)) {
+                make_ups = completion_count[0];
+            } else {
+                make_ups = (completion_count[2] / 2);
+            }
+         // Total completion for the current category
+        int cur_total = completion + make_ups;
 
-        //Need to determine the lowest grade in the category
-        while(completion < grades[i][lowest]){
-            lowest++;
-        }
-        grade_index = lowest;
-        //track lowest grade
-        if(completion < grade_index){
-            grade_index = completion;
+        // Keep track of the lowest grade
+        int lowest = calculate_lowest(cur_total, grades[i].data(), letters);
 
+        // Store the max grade
+        if (final_grade < lowest) {
+            final_grade = lowest;
         }
     }
-    if(grade_index < 11){
-        return "F";
-    }
-    return grade_letters[grade_index];
+    return grade_letters[final_grade];
+
 
 }
 
