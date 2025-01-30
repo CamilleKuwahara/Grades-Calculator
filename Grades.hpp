@@ -84,14 +84,14 @@ string grades_eval(const vector<vector<int>>& v_v_scores) {
         // Total completion for the current category
         int cur_total = completion + make_ups;
 
-        // Keep track of the lowest grade
+        // Keep track of the lowest index
         int lowest_index = calculate_lowest(cur_total, grades[i]);
-        // Store the max grade
+        // Store the final grade
         if (final_grade < lowest_index) {
             final_grade = lowest_index;
         }
     }
-    // Check if it's greater than 0 and return letter grade
+    //return letter grade
    return (final_grade < letters) ? grade_letters[final_grade] : failed_grade;
 }
 
