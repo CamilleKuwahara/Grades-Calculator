@@ -11,7 +11,7 @@
 
 * Git SHA: 1fadbb5647b98d56cc9a8a7a02b6d0d9c1d4eb55
 
-* GitLab Pipelines: (link to your GitLab CI Pipeline)
+* GitLab Pipelines: https://gitlab.com/camillekuwahara1/cs371p-grades/-/pipelines
 
 * Estimated completion time: 10 hours
 
