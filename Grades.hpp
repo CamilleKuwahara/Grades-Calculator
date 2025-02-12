@@ -34,7 +34,11 @@ static string grade_letters[11] = {"A", "A-", "B+", "B", "B-", "C+", "C",
 // Helper function to determine the index of lowest grade
 // Used AI tools to help with iteration through the grade list
 int calculate_lowest(int cur_total, const vector<int>& grade_list) {
+    //assert that grade list is not empty
+    assert(!grade_list.empty() && "Grade list should not be empty");
        for (int i = 0; i < (int)grade_list.size(); i++) {
+        //If current total is greater than or equal to a grade in grade_list,
+        //return index
         if (cur_total >= grade_list[i]) 
             return i;
     }
@@ -61,12 +65,15 @@ string grades_eval(const vector<vector<int>>& v_v_scores) {
         // Check the scores in the category
         for (int j = 0; j < per_category_size; j++) {
             switch (v_v_scores[i][j]) {
+                //when grade is 1, incremment count for 1
                 case 1:
                     completion_count[0]++;
                     break;
+                //when grade is 2, increment completion count 
                 case 2:
                     completion++;
                     break;
+                //when grade is 3, increment completion count and count for 3
                 case 3:
                     completion_count[1]++;
                     completion++; 
@@ -76,6 +83,7 @@ string grades_eval(const vector<vector<int>>& v_v_scores) {
         // Two 3s will make up 1 -
         int make_ups;
         int two_3s = completion_count[1] / 2;
+        //check how many make ups count as completion based on two 3s
         if (completion_count[0] < two_3s) {
             make_ups = completion_count[0];
         } else {
@@ -86,12 +94,12 @@ string grades_eval(const vector<vector<int>>& v_v_scores) {
 
         // Keep track of the lowest index
         int lowest_index = calculate_lowest(cur_total, grades[i]);
-        // Store the final grade
+        // Set final graded to lowest_index if it's lower than the current 
         if (final_grade < lowest_index) {
             final_grade = lowest_index;
         }
     }
-    //return letter grade
+    //return letter grade based on final grade
    return (final_grade < letters) ? grade_letters[final_grade] : failed_grade;
 }
 

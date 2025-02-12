@@ -1007,16 +1007,16 @@ _ZNSt6vectorIiSaIiEED2Ev:
         -:  880:       */
         -:  881:      _GLIBCXX_NODISCARD _GLIBCXX20_CONSTEXPR
         -:  882:      const_iterator
-       73:  883:      begin() const _GLIBCXX_NOEXCEPT
-       73:  884:      { return const_iterator(this->_M_impl._M_start); }
+      129:  883:      begin() const _GLIBCXX_NOEXCEPT
+      129:  884:      { return const_iterator(this->_M_impl._M_start); }
 ------------------
 _ZNKSt6vectorIS_IiSaIiEESaIS1_EE5beginEv:
        12:  883:      begin() const _GLIBCXX_NOEXCEPT
        12:  884:      { return const_iterator(this->_M_impl._M_start); }
 ------------------
 _ZNKSt6vectorIiSaIiEE5beginEv:
-       61:  883:      begin() const _GLIBCXX_NOEXCEPT
-       61:  884:      { return const_iterator(this->_M_impl._M_start); }
+      117:  883:      begin() const _GLIBCXX_NOEXCEPT
+      117:  884:      { return const_iterator(this->_M_impl._M_start); }
 ------------------
         -:  885:
         -:  886:      /**
@@ -1036,16 +1036,16 @@ _ZNKSt6vectorIiSaIiEE5beginEv:
         -:  900:       */
         -:  901:      _GLIBCXX_NODISCARD _GLIBCXX20_CONSTEXPR
         -:  902:      const_iterator
-       73:  903:      end() const _GLIBCXX_NOEXCEPT
-       73:  904:      { return const_iterator(this->_M_impl._M_finish); }
+      129:  903:      end() const _GLIBCXX_NOEXCEPT
+      129:  904:      { return const_iterator(this->_M_impl._M_finish); }
 ------------------
 _ZNKSt6vectorIS_IiSaIiEESaIS1_EE3endEv:
        12:  903:      end() const _GLIBCXX_NOEXCEPT
        12:  904:      { return const_iterator(this->_M_impl._M_finish); }
 ------------------
 _ZNKSt6vectorIiSaIiEE3endEv:
-       61:  903:      end() const _GLIBCXX_NOEXCEPT
-       61:  904:      { return const_iterator(this->_M_impl._M_finish); }
+      117:  903:      end() const _GLIBCXX_NOEXCEPT
+      117:  904:      { return const_iterator(this->_M_impl._M_finish); }
 ------------------
         -:  905:
         -:  906:      /**
@@ -1241,8 +1241,17 @@ _ZNKSt6vectorIiSaIiEE4sizeEv:
         -: 1087:       */
         -: 1088:      _GLIBCXX_NODISCARD _GLIBCXX20_CONSTEXPR
         -: 1089:      bool
+       68: 1090:      empty() const _GLIBCXX_NOEXCEPT
+       68: 1091:      { return begin() == end(); }
+------------------
+_ZNKSt6vectorIS_IiSaIiEESaIS1_EE5emptyEv:
        12: 1090:      empty() const _GLIBCXX_NOEXCEPT
        12: 1091:      { return begin() == end(); }
+------------------
+_ZNKSt6vectorIiSaIiEE5emptyEv:
+       56: 1090:      empty() const _GLIBCXX_NOEXCEPT
+       56: 1091:      { return begin() == end(); }
+------------------
         -: 1092:
         -: 1093:      /**
         -: 1094:       *  @brief  Attempt to preallocate enough memory for specified number of

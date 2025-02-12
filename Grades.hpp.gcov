@@ -35,68 +35,76 @@
         -:   31:// --------
         -:   32:// Helper Method
         -:   33:// --------
-        -:   34:// Helper function to determine the lowest grade
+        -:   34:// Helper function to determine the index of lowest grade
         -:   35:// Used AI tools to help with iteration through the grade list
        56:   36:int calculate_lowest(int cur_total, const vector<int>& grade_list) {
-      182:   37:       for (int i = 0; i < (int)grade_list.size(); i++) {
-      179:   38:        if (cur_total >= grade_list[i]) 
-       53:   39:            return i;
-        -:   40:    }
-        3:   41:    return grade_list.size();
-        -:   42:}
-        -:   43:// -----------
-        -:   44:// grades_eval
-        -:   45:// -----------
-       12:   46:string grades_eval(const vector<vector<int>>& v_v_scores) {
-        -:   47:    // Check to make sure input is valid
-      12*:   48:    assert(!v_v_scores.empty());
-        -:   49:
-       12:   50:    string failed_grade = "F";
-       12:   51:    int letters = 11;
-       12:   52:    int final_grade = 0;  // Final grade
-       12:   53:    int category = (int)v_v_scores.size();
-        -:   54:
-        -:   55:    // Go through each category to count completion grades
-        -:   56:    //Used AI tools to help with template to iterate through the v_v_scores
-       68:   57:    for (int i = 0; i < category; i++) {
-       56:   58:        int completion_count[2] = {0, 0}; // Array to count occurrences of 1 and 3
-       56:   59:        int per_category_size = (int)v_v_scores[i].size();
-       56:   60:        int completion = 0;
-        -:   61:        // Check the scores in the category
-      992:   62:        for (int j = 0; j < per_category_size; j++) {
-      936:   63:            switch (v_v_scores[i][j]) {
-      274:   64:                case 1:
-      274:   65:                    completion_count[0]++;
-      274:   66:                    break;
-      262:   67:                case 2:
-      262:   68:                    completion++;
-      262:   69:                    break;
-      395:   70:                case 3:
-      395:   71:                    completion_count[1]++;
-      395:   72:                    completion++; 
-      395:   73:                    break; 
-        -:   74:            }
-        -:   75:        }
-        -:   76:        // Two 3s will make up 1 -
-        -:   77:        int make_ups;
-       56:   78:        int two_3s = completion_count[1] / 2;
-       56:   79:        if (completion_count[0] < two_3s) {
-       12:   80:            make_ups = completion_count[0];
-        -:   81:        } else {
-       44:   82:            make_ups = (two_3s);
-        -:   83:        }
-        -:   84:        // Total completion for the current category
-       56:   85:        int cur_total = completion + make_ups;
-        -:   86:
-        -:   87:        // Keep track of the lowest grade
-       56:   88:        int lowest_index = calculate_lowest(cur_total, grades[i]);
-        -:   89:        // Store the max grade
-       56:   90:        if (final_grade < lowest_index) {
-       15:   91:            final_grade = lowest_index;
-        -:   92:        }
-        -:   93:    }
-        -:   94:    // Check if it's greater than 0 and return letter grade
-       24:   95:   return (final_grade < letters) ? grade_letters[final_grade] : failed_grade;
-       12:   96:}
-        -:   97:
-        -:   98:#endif // Grades_hpp
+        -:   37:    //assert that grade list is not empty
+      56*:   38:    assert(!grade_list.empty() && "Grade list should not be empty");
+      182:   39:       for (int i = 0; i < (int)grade_list.size(); i++) {
+        -:   40:        //If current total is greater than or equal to a grade in grade_list,
+        -:   41:        //return index
+      179:   42:        if (cur_total >= grade_list[i]) 
+       53:   43:            return i;
+        -:   44:    }
+        3:   45:    return grade_list.size();
+        -:   46:}
+        -:   47:// -----------
+        -:   48:// grades_eval
+        -:   49:// -----------
+       12:   50:string grades_eval(const vector<vector<int>>& v_v_scores) {
+        -:   51:    // Check to make sure input is valid
+      12*:   52:    assert(!v_v_scores.empty());
+        -:   53:
+       12:   54:    string failed_grade = "F";
+       12:   55:    int letters = 11;
+       12:   56:    int final_grade = 0;  // Final grade
+       12:   57:    int category = (int)v_v_scores.size();
+        -:   58:
+        -:   59:    // Go through each category to count completion grades
+        -:   60:    //Used AI tools to help with template to iterate through the v_v_scores
+       68:   61:    for (int i = 0; i < category; i++) {
+       56:   62:        int completion_count[2] = {0, 0}; // Array to count occurrences of 1 and 3
+       56:   63:        int per_category_size = (int)v_v_scores[i].size();
+       56:   64:        int completion = 0;
+        -:   65:        // Check the scores in the category
+      992:   66:        for (int j = 0; j < per_category_size; j++) {
+      936:   67:            switch (v_v_scores[i][j]) {
+        -:   68:                //when grade is 1, incremment count for 1
+      274:   69:                case 1:
+      274:   70:                    completion_count[0]++;
+      274:   71:                    break;
+        -:   72:                //when grade is 2, increment completion count 
+      262:   73:                case 2:
+      262:   74:                    completion++;
+      262:   75:                    break;
+        -:   76:                //when grade is 3, increment completion count and count for 3
+      395:   77:                case 3:
+      395:   78:                    completion_count[1]++;
+      395:   79:                    completion++; 
+      395:   80:                    break; 
+        -:   81:            }
+        -:   82:        }
+        -:   83:        // Two 3s will make up 1 -
+        -:   84:        int make_ups;
+       56:   85:        int two_3s = completion_count[1] / 2;
+        -:   86:        //check how many make ups count as completion based on two 3s
+       56:   87:        if (completion_count[0] < two_3s) {
+       12:   88:            make_ups = completion_count[0];
+        -:   89:        } else {
+       44:   90:            make_ups = (two_3s);
+        -:   91:        }
+        -:   92:        // Total completion for the current category
+       56:   93:        int cur_total = completion + make_ups;
+        -:   94:
+        -:   95:        // Keep track of the lowest index
+       56:   96:        int lowest_index = calculate_lowest(cur_total, grades[i]);
+        -:   97:        // Set final graded to lowest_index if it's lower than the current 
+       56:   98:        if (final_grade < lowest_index) {
+       15:   99:            final_grade = lowest_index;
+        -:  100:        }
+        -:  101:    }
+        -:  102:    //return letter grade based on final grade
+       24:  103:   return (final_grade < letters) ? grade_letters[final_grade] : failed_grade;
+       12:  104:}
+        -:  105:
+        -:  106:#endif // Grades_hpp

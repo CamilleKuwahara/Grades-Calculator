@@ -140,78 +140,86 @@ $(function(){initNavTree('Grades_8hpp_source.html',''); initResizable(true); });
 <div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span><span class="comment">// --------</span></div>
 <div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span><span class="comment">// Helper Method</span></div>
 <div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span><span class="comment">// --------</span></div>
-<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span><span class="comment">// Helper function to determine the lowest grade</span></div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span><span class="comment">// Helper function to determine the index of lowest grade</span></div>
 <div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span><span class="comment">// Used AI tools to help with iteration through the grade list</span></div>
 <div class="foldopen" id="foldopen00036" data-start="{" data-end="}">
 <div class="line"><a id="l00036" name="l00036"></a><span class="lineno"><a class="line" href="Grades_8hpp.html#a95e80780f5fcf998ecf59d2ba2cf5576">   36</a></span><span class="keywordtype">int</span> <a class="code hl_function" href="Grades_8hpp.html#a95e80780f5fcf998ecf59d2ba2cf5576">calculate_lowest</a>(<span class="keywordtype">int</span> cur_total, <span class="keyword">const</span> vector&lt;int&gt;&amp; grade_list) {</div>
-<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>       <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; (int)grade_list.size(); i++) {</div>
-<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>        <span class="keywordflow">if</span> (cur_total &gt;= grade_list[i]) </div>
-<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>            <span class="keywordflow">return</span> i;</div>
-<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>    }</div>
-<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>    <span class="keywordflow">return</span> grade_list.size();</div>
-<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>}</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>    <span class="comment">//assert that grade list is not empty</span></div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>    assert(!grade_list.empty() &amp;&amp; <span class="stringliteral">&quot;Grade list should not be empty&quot;</span>);</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>       <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; (int)grade_list.size(); i++) {</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>        <span class="comment">//If current total is greater than or equal to a grade in grade_list,</span></div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>        <span class="comment">//return index</span></div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>        <span class="keywordflow">if</span> (cur_total &gt;= grade_list[i]) </div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>            <span class="keywordflow">return</span> i;</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>    }</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>    <span class="keywordflow">return</span> grade_list.size();</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>}</div>
 </div>
-<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span><span class="comment">// -----------</span></div>
-<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span><span class="comment">// grades_eval</span></div>
-<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span><span class="comment">// -----------</span></div>
-<div class="foldopen" id="foldopen00046" data-start="{" data-end="}">
-<div class="line"><a id="l00046" name="l00046"></a><span class="lineno"><a class="line" href="Grades_8hpp.html#af7b308a496079a00ab37dff935dd9901">   46</a></span><span class="keywordtype">string</span> <a class="code hl_function" href="Grades_8hpp.html#af7b308a496079a00ab37dff935dd9901">grades_eval</a>(<span class="keyword">const</span> vector&lt;vector&lt;int&gt;&gt;&amp; v_v_scores) {</div>
-<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>    <span class="comment">// Check to make sure input is valid</span></div>
-<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>    assert(!v_v_scores.empty());</div>
-<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span> </div>
-<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>    <span class="keywordtype">string</span> failed_grade = <span class="stringliteral">&quot;F&quot;</span>;</div>
-<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>    <span class="keywordtype">int</span> letters = 11;</div>
-<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>    <span class="keywordtype">int</span> final_grade = 0;  <span class="comment">// Final grade</span></div>
-<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>    <span class="keywordtype">int</span> category = (int)v_v_scores.size();</div>
-<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span> </div>
-<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>    <span class="comment">// Go through each category to count completion grades</span></div>
-<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>    <span class="comment">//Used AI tools to help with template to iterate through the v_v_scores</span></div>
-<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; category; i++) {</div>
-<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>        <span class="keywordtype">int</span> completion_count[2] = {0, 0}; <span class="comment">// Array to count occurrences of 1 and 3</span></div>
-<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>        <span class="keywordtype">int</span> per_category_size = (int)v_v_scores[i].size();</div>
-<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>        <span class="keywordtype">int</span> completion = 0;</div>
-<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>        <span class="comment">// Check the scores in the category</span></div>
-<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>        <span class="keywordflow">for</span> (<span class="keywordtype">int</span> j = 0; j &lt; per_category_size; j++) {</div>
-<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>            <span class="keywordflow">switch</span> (v_v_scores[i][j]) {</div>
-<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>                <span class="keywordflow">case</span> 1:</div>
-<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>                    completion_count[0]++;</div>
-<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>                    <span class="keywordflow">break</span>;</div>
-<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>                <span class="keywordflow">case</span> 2:</div>
-<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>                    completion++;</div>
-<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>                    <span class="keywordflow">break</span>;</div>
-<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>                <span class="keywordflow">case</span> 3:</div>
-<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>                    completion_count[1]++;</div>
-<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>                    completion++; </div>
-<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>                    <span class="keywordflow">break</span>; </div>
-<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>            }</div>
-<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>        }</div>
-<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>        <span class="comment">// Two 3s will make up 1 -</span></div>
-<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>        <span class="keywordtype">int</span> make_ups;</div>
-<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>        <span class="keywordtype">int</span> two_3s = completion_count[1] / 2;</div>
-<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>        <span class="keywordflow">if</span> (completion_count[0] &lt; two_3s) {</div>
-<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>            make_ups = completion_count[0];</div>
-<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>        } <span class="keywordflow">else</span> {</div>
-<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>            make_ups = (two_3s);</div>
-<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>        }</div>
-<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>        <span class="comment">// Total completion for the current category</span></div>
-<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>        <span class="keywordtype">int</span> cur_total = completion + make_ups;</div>
-<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span> </div>
-<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>        <span class="comment">// Keep track of the lowest grade</span></div>
-<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>        <span class="keywordtype">int</span> lowest = <a class="code hl_function" href="Grades_8hpp.html#a95e80780f5fcf998ecf59d2ba2cf5576">calculate_lowest</a>(cur_total, <a class="code hl_variable" href="Grades_8hpp.html#adef56a95bd1d4bc4833166c3b5d106b4">grades</a>[i]);</div>
-<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>        <span class="comment">// Store the max grade</span></div>
-<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>        <span class="keywordflow">if</span> (final_grade &lt; lowest) {</div>
-<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>            final_grade = lowest;</div>
-<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>        }</div>
-<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>    }</div>
-<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>    <span class="comment">// Check if it&#39;s greater than 0 and return letter grade</span></div>
-<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>   <span class="keywordflow">return</span> (final_grade &lt; letters) ? grade_letters[final_grade] : failed_grade;</div>
-<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>}</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span><span class="comment">// -----------</span></div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span><span class="comment">// grades_eval</span></div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span><span class="comment">// -----------</span></div>
+<div class="foldopen" id="foldopen00050" data-start="{" data-end="}">
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno"><a class="line" href="Grades_8hpp.html#af7b308a496079a00ab37dff935dd9901">   50</a></span><span class="keywordtype">string</span> <a class="code hl_function" href="Grades_8hpp.html#af7b308a496079a00ab37dff935dd9901">grades_eval</a>(<span class="keyword">const</span> vector&lt;vector&lt;int&gt;&gt;&amp; v_v_scores) {</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>    <span class="comment">// Check to make sure input is valid</span></div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>    assert(!v_v_scores.empty());</div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span> </div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>    <span class="keywordtype">string</span> failed_grade = <span class="stringliteral">&quot;F&quot;</span>;</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>    <span class="keywordtype">int</span> letters = 11;</div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>    <span class="keywordtype">int</span> final_grade = 0;  <span class="comment">// Final grade</span></div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>    <span class="keywordtype">int</span> category = (int)v_v_scores.size();</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span> </div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>    <span class="comment">// Go through each category to count completion grades</span></div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>    <span class="comment">//Used AI tools to help with template to iterate through the v_v_scores</span></div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; category; i++) {</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>        <span class="keywordtype">int</span> completion_count[2] = {0, 0}; <span class="comment">// Array to count occurrences of 1 and 3</span></div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>        <span class="keywordtype">int</span> per_category_size = (int)v_v_scores[i].size();</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>        <span class="keywordtype">int</span> completion = 0;</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>        <span class="comment">// Check the scores in the category</span></div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>        <span class="keywordflow">for</span> (<span class="keywordtype">int</span> j = 0; j &lt; per_category_size; j++) {</div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>            <span class="keywordflow">switch</span> (v_v_scores[i][j]) {</div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>                <span class="comment">//when grade is 1, incremment count for 1</span></div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>                <span class="keywordflow">case</span> 1:</div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>                    completion_count[0]++;</div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>                    <span class="keywordflow">break</span>;</div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>                <span class="comment">//when grade is 2, increment completion count </span></div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>                <span class="keywordflow">case</span> 2:</div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>                    completion++;</div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>                    <span class="keywordflow">break</span>;</div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>                <span class="comment">//when grade is 3, increment completion count and count for 3</span></div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>                <span class="keywordflow">case</span> 3:</div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>                    completion_count[1]++;</div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>                    completion++; </div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>                    <span class="keywordflow">break</span>; </div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>            }</div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>        }</div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>        <span class="comment">// Two 3s will make up 1 -</span></div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>        <span class="keywordtype">int</span> make_ups;</div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>        <span class="keywordtype">int</span> two_3s = completion_count[1] / 2;</div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>        <span class="comment">//check how many make ups count as completion based on two 3s</span></div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>        <span class="keywordflow">if</span> (completion_count[0] &lt; two_3s) {</div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>            make_ups = completion_count[0];</div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>        } <span class="keywordflow">else</span> {</div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>            make_ups = (two_3s);</div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>        }</div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>        <span class="comment">// Total completion for the current category</span></div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>        <span class="keywordtype">int</span> cur_total = completion + make_ups;</div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span> </div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>        <span class="comment">// Keep track of the lowest index</span></div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>        <span class="keywordtype">int</span> lowest_index = <a class="code hl_function" href="Grades_8hpp.html#a95e80780f5fcf998ecf59d2ba2cf5576">calculate_lowest</a>(cur_total, <a class="code hl_variable" href="Grades_8hpp.html#adef56a95bd1d4bc4833166c3b5d106b4">grades</a>[i]);</div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>        <span class="comment">// Set final graded to lowest_index if it&#39;s lower than the current </span></div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>        <span class="keywordflow">if</span> (final_grade &lt; lowest_index) {</div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>            final_grade = lowest_index;</div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span>        }</div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>    }</div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span>    <span class="comment">//return letter grade based on final grade</span></div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>   <span class="keywordflow">return</span> (final_grade &lt; letters) ? grade_letters[final_grade] : failed_grade;</div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>}</div>
 </div>
-<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span> </div>
-<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span><span class="preprocessor">#endif </span><span class="comment">// Grades_hpp</span></div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span> </div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span><span class="preprocessor">#endif </span><span class="comment">// Grades_hpp</span></div>
 <div class="ttc" id="aGrades_8hpp_html_a95e80780f5fcf998ecf59d2ba2cf5576"><div class="ttname"><a href="Grades_8hpp.html#a95e80780f5fcf998ecf59d2ba2cf5576">calculate_lowest</a></div><div class="ttdeci">int calculate_lowest(int cur_total, const vector&lt; int &gt; &amp;grade_list)</div><div class="ttdef"><b>Definition</b> Grades.hpp:36</div></div>
 <div class="ttc" id="aGrades_8hpp_html_adef56a95bd1d4bc4833166c3b5d106b4"><div class="ttname"><a href="Grades_8hpp.html#adef56a95bd1d4bc4833166c3b5d106b4">grades</a></div><div class="ttdeci">const vector&lt; vector&lt; int &gt; &gt; grades</div><div class="ttdef"><b>Definition</b> Grades.hpp:21</div></div>
-<div class="ttc" id="aGrades_8hpp_html_af7b308a496079a00ab37dff935dd9901"><div class="ttname"><a href="Grades_8hpp.html#af7b308a496079a00ab37dff935dd9901">grades_eval</a></div><div class="ttdeci">string grades_eval(const vector&lt; vector&lt; int &gt; &gt; &amp;v_v_scores)</div><div class="ttdef"><b>Definition</b> Grades.hpp:46</div></div>
+<div class="ttc" id="aGrades_8hpp_html_af7b308a496079a00ab37dff935dd9901"><div class="ttname"><a href="Grades_8hpp.html#af7b308a496079a00ab37dff935dd9901">grades_eval</a></div><div class="ttdeci">string grades_eval(const vector&lt; vector&lt; int &gt; &gt; &amp;v_v_scores)</div><div class="ttdef"><b>Definition</b> Grades.hpp:50</div></div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 <!-- start footer part -->
