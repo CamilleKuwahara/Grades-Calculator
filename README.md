@@ -8,7 +8,7 @@
 
 * HackerRank ID: @camillekuwahara
 
-* Git SHA: d63589e21c9f5d65dd50a697b71fff4b74a0e11a
+* Git SHA: 9ee44a9974ce75f93c4408633c4969571f1ea0be
 
 * GitLab Pipelines: https://gitlab.com/camillekuwahara1/cs371p-grades/-/pipelines
 
