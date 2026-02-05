@@ -1,9 +1,5 @@
 # CS371p: Object-Oriented Programming Grades Repo
 
-* Name: Camille Kuwahara
-
-* EID: cmk3624
-
 * GitLab ID: camillekuwahara1
 
 * HackerRank ID: @camillekuwahara
